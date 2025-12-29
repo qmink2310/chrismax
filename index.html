@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng Sinh - Nguyễn Quang Minh</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1e3c72 0%, #112d4e 100%);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Tên ở góc phải màn hình */
+        .student-name {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            letter-spacing: 1px;
+            z-index: 100;
+        }
+
+        /* Hiệu ứng tuyết rơi */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        /* Thiệp Noel */
+        .card-container {
+            perspective: 1000px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .card {
+            width: 250px;
+            height: 350px;
+            background: #d42426;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.6s;
+            border: 5px solid #fff;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .card img {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: white;
+            margin: 0;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Modal lời chúc */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 400px;
+            text-align: center;
+            color: #333;
+            position: relative;
+            animation: popUp 0.4s ease-out;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 24px; cursor: pointer; color: #999;
+        }
+
+        .message {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow"></canvas>
+
+    <div class="student-name">Nguyễn Quang Minh - 12A2</div>
+
+    <div class="card-container" onclick="openCard()">
+        <div class="card">
+            <img src="https://img.icons8.com/color/150/christmas-star.png" alt="Star">
+            <h3>Bấm để mở quà</h3>
+            <p style="color: white; font-size: 12px; margin-top: 10px;">Merry Christmas</p>
+        </div>
+    </div>
+
+    <div id="wishModal" class="modal" onclick="closeCard()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeCard()">&times;</span>
+            <h2 style="color: #d42426;">Giáng Sinh Vui Vẻ!</h2>
+            <div class="message">
+                <p>Gửi đến bạn <b>Nguyễn Quang Minh</b>,</p>
+                <p>Chúc bạn một mùa Noel ấm áp bên gia đình, luôn vui vẻ và tràn đầy năng lượng để chinh phục kỳ thi lớp 12 sắp tới nhé!</p>
+                <p>🎄 ❄️ 🎅</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tuyết rơi
+        const canvas = document.getElementById('snow');
+        const ctx = canvas.getContext('2d');
+        let w, h, flakes = [];
+
+        function init() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+            flakes = [];
+            for (let i = 0; i < 150; i++) {
+                flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 3 + 1, d: Math.random() * 1 });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+            flakes.forEach(f => {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            });
+            ctx.fill();
+            move();
+        }
+
+        function move() {
+            flakes.forEach(f => {
+                f.y += Math.pow(f.d, 2) + 1;
+                if (f.y > h) f.y = -10;
+            });
+        }
+
+        function openCard() {
+            document.getElementById('wishModal').style.display = 'flex';
+        }
+
+        function closeCard() {
+            document.getElementById('wishModal').style.display = 'none';
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        setInterval(draw, 30);
+    </script>
+</body>
+</html>
